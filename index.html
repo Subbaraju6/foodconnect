@@ -93,10 +93,16 @@
             scroll-behavior: smooth;
         }
 
+        /* FIXED: Removed the invisible state - sections are now always visible */
         .section-appear {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-appear.animate-on-scroll {
             opacity: 0;
             transform: translateY(50px);
-            transition: all 0.8s ease-out;
         }
 
         .section-appear.visible {
@@ -189,7 +195,7 @@
     </section>
 
     <!-- Stats Section -->
-    <section id="stats" class="bg-white py-16 shadow-lg section-appear">
+    <section id="stats" class="bg-white py-16 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div class="text-center transform hover:scale-110 transition">
@@ -217,7 +223,7 @@
     </section>
 
     <!-- How It Works Section -->
-    <section id="how-it-works" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-orange-50 to-white section-appear">
+    <section id="how-it-works" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-orange-50 to-white">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16">
                 <h2 class="text-4xl sm:text-5xl font-bold mb-4 gradient-text">How It Works</h2>
@@ -297,7 +303,7 @@
     </section>
 
     <!-- Benefits Section -->
-    <section id="benefits" class="hero-gradient py-20 px-4 sm:px-6 lg:px-8 section-appear">
+    <section id="benefits" class="hero-gradient py-20 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
             <h2 class="text-4xl sm:text-5xl font-bold text-center mb-16 text-white">Why Choose FoodConnect?</h2>
             
@@ -346,7 +352,7 @@
     </section>
 
     <!-- Contact Form Section -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-white section-appear">
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-white">
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-12">
                 <h2 class="text-4xl sm:text-5xl font-bold mb-4 gradient-text">Get Started Today</h2>
@@ -490,7 +496,7 @@
                     <h4 class="font-bold mb-4 text-lg">Contact Us</h4>
                     <div class="space-y-2 text-gray-400">
                         <p class="flex items-center gap-2">
-                            <span>📧</span> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="375f525b5b587751585853545859595254431954585a">[email&#160;protected]</a>
+                            <span>📧</span> hello@foodconnect.com
                         </p>
                         <p class="flex items-center gap-2">
                             <span>📞</span> +91 98765 43210
@@ -508,7 +514,7 @@
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         // Mobile menu toggle
         function toggleMobileMenu() {
             const menu = document.getElementById('mobile-menu');
@@ -537,25 +543,6 @@
             }, 300);
         }
 
-        // Intersection Observer for scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        // Observe all sections with animation
-        document.querySelectorAll('.section-appear').forEach(section => {
-            observer.observe(section);
-        });
-
         // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -574,4 +561,13 @@
 
         // Add parallax effect to hero section
         window.addEventListener('scroll', () => {
-            const scrolled = windo
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('#home img');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+
+</body>
+</html>
