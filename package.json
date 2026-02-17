@@ -1,0 +1,13 @@
+{
+  "name": "foodconnect",
+  "version": "1.0.0",
+  "description": "Corporate Food Vendor Finder Platform",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Build complete'",
+    "start": "npx serve ."
+  },
+  "keywords": ["food", "corporate", "vendor", "finder"],
+  "author": "FoodConnect",
+  "license": "MIT"
+}
